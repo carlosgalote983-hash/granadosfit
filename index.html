@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granados Fit Studio | Forjando tu mejor versión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#111111',
+                        accent: '#D62828',
+                        neon: '#FF3B3B',
+                        card: '#2B2B2B',
+                        light: '#F5F5F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #111111; color: #F5F5F5; }
+        .hero-gradient { background: linear-gradient(rgba(17,17,17,0.8), rgba(17,17,17,0.8)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 bg-dark/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo Integrado -->
+            <a href="#" class="flex items-center space-x-2 text-2xl font-bold text-light uppercase tracking-tighter">
+                <svg width="40" height="40" viewBox="0 0 100 100" class="fill-current text-accent">
+                    <path d="M50 0L0 50l50 50 50-50L50 0zm0 20l30 30-30 30-30-30L50 20z" />
+                    <text x="50" y="60" font-family="Inter" font-weight="bold" font-size="40" text-anchor="middle" fill="white">G</text>
+                </svg>
+                <span>Granados<span class="text-accent">Fit</span></span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#about" class="hover:text-accent transition">Nosotros</a>
+                <a href="#plans" class="hover:text-accent transition">Planes</a>
+                <a href="#contact" class="hover:text-accent transition">Contacto</a>
+            </div>
+            <a href="#contact" class="bg-accent hover:bg-red-700 px-6 py-2 rounded-full font-bold transition duration-300">Únete</a>
+        </div>
+    </nav>
+
+    <section class="hero-gradient h-screen flex items-center justify-center text-center px-6">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 uppercase tracking-tight">Forjando tu <br><span class="text-neon">mejor versión</span></h1>
+            <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">Entrenamiento de alto rendimiento en un espacio diseñado para transformar tu disciplina en resultados reales.</p>
+            <a href="#contact" class="border-2 border-accent text-white px-8 py-4 rounded-lg hover:bg-accent transition font-bold text-lg">Comienza tu transformación</a>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+        <div class="bg-card p-8 rounded-xl border border-gray-700">
+            <h2 class="text-3xl font-bold mb-4 text-neon">Misión</h2>
+            <p class="text-gray-300">Ayudar a las personas a transformar su estilo de vida mediante entrenamiento físico, disciplina y motivación, ofreciendo un espacio moderno, profesional y enfocado en resultados reales.</p>
+        </div>
+        <div class="bg-card p-8 rounded-xl border border-gray-700">
+            <h2 class="text-3xl font-bold mb-4 text-neon">Visión</h2>
+            <p class="text-gray-300">Ser un gimnasio reconocido por inspirar cambios físicos y mentales positivos, convirtiéndonos en una referencia fitness moderna e innovadora.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-black/50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">¿Listo para el reto?</h2>
+            <form id="contactForm" class="bg-card p-8 rounded-xl border border-gray-700 space-y-6">
+                <div>
+                    <label class="block text-sm font-bold mb-2">Nombre Completo</label>
+                    <input type="text" id="name" required class="w-full bg-dark p-3 rounded border border-gray-600 focus:border-accent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Correo Electrónico</label>
+                    <input type="email" id="email" required class="w-full bg-dark p-3 rounded border border-gray-600 focus:border-accent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Tipo de Solicitud</label>
+                    <select id="solicitud" required class="w-full bg-dark p-3 rounded border border-gray-600 focus:border-accent outline-none text-white">
+                        <option value="informacion">Información General</option>
+                        <option value="planes">Planes de Entrenamiento</option>
+                        <option value="personalizado">Entrenamiento Personalizado</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Mensaje Adicional</label>
+                    <textarea id="mensaje" rows="4" class="w-full bg-dark p-3 rounded border border-gray-600 focus:border-accent outline-none" placeholder="Cuéntanos más sobre tus objetivos..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-accent hover:bg-red-700 py-4 rounded font-bold transition">Enviar Solicitud</button>
+            </form>
+            <div id="successMessage" class="hidden mt-6 p-4 bg-green-900/50 border border-green-500 text-green-400 rounded text-center">
+                ¡Felicidades! Hemos recibido tu solicitud. Pronto nos pondremos en contacto para forjar tu mejor versión.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Recopilación de datos
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const solicitud = document.getElementById('solicitud').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxqGMur0syWaGB-_Zu1cT8nby_dhOsSs7xh1dQzPe2rRCaZks2JkubX0zOk75buO0Ob/exec';
+            
+            fetch(scriptURL, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                body: new URLSearchParams({
+                    name: name,
+                    email: email,
+                    solicitud: solicitud,
+                    mensaje: mensaje
+                })
+            })
+            .then(() => {
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+                successMessage.innerText = `¡Gracias, ${name}! Tu solicitud ha sido enviada con éxito. Pronto nos pondremos en contacto contigo para forjar tu mejor versión.`;
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert("Hubo un error al enviar. Por favor intenta de nuevo.");
+            });
+        });
+    </script>
+</body>
+</html>
